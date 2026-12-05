@@ -1,0 +1,65 @@
+#!/bin/bash
+
+DIR="$HOME/FFMPEG"
+
+# Verify directory exists
+if [[ ! -d "$DIR" ]]; then
+    echo "Error: Directory $DIR does not exist."
+    exit 1
+fi
+
+clear
+
+cat <<'EOF'
+This tool is for creating Apple device friendly MP4 files.
+        _
+       (/
+   .—-—__-—.
+  /         \
+ |         /
+ |         \_
+  \         /
+   `._.-._.`
+
+================================
+       FFMPEG SCRIPTS MENU
+================================
+EOF
+
+# Read files into an array in alphabetical order
+mapfile -t FILES < <(find "$DIR" -maxdepth 1 -type f -name "*.sh" -printf '%f\n' | sort -f)
+
+if [[ ${#FILES[@]} -eq 0 ]]; then
+    echo "No Bash scripts found in $DIR"
+    exit 0
+fi
+
+# Display numbered list
+for i in "${!FILES[@]}"; do
+    printf "%2d) %s\n" "$((i + 1))" "${FILES[$i]}"
+done
+echo " 0) Cancel / Exit"
+echo "================================"
+
+read -rp "Enter your selection: " CHOICE
+
+# Cancel option
+if [[ "$CHOICE" == "0" ]]; then
+    exit 0
+fi
+
+# Validate numeric input
+if [[ ! "$CHOICE" =~ ^[0-9]+$ ]] ||
+   (( CHOICE < 1 || CHOICE > ${#FILES[@]} )); then
+    echo "Invalid selection."
+    exit 1
+fi
+
+# Execute selected script
+SELECTED="${FILES[$((CHOICE - 1))]}"
+
+clear
+bash "$DIR/$SELECTED"
+
+# Exit when selected script finishes
+exit 0
