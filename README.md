@@ -7,6 +7,9 @@ curl -L https://github.com/WynnMB/BashMenu/releases/download/release/ff -o ff
 sudo mv ff /bin/ff
 ```
 ```sh
+sudo chmod +x /bin/ff
+```
+```sh
 mkdir FFMPEG
 ```
 Now copy any FFMPEG scripts you want to appear in the menu into the FFMPEG directory. They will appear in alphabetical order. Make sure their filenames end in .sh or the menu script will ignore them.
